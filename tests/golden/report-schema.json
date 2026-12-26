@@ -69,6 +69,46 @@
       "nullable": true,
       "type": "INTEGER"
     },
+    "conceptChecks": {
+      "items": {
+        "properties": {
+          "concept": {
+            "type": "STRING"
+          },
+          "said": {
+            "nullable": true,
+            "type": "STRING"
+          },
+          "verdict": {
+            "enum": [
+              "true",
+              "corrected",
+              "false"
+            ],
+            "type": "STRING"
+          },
+          "wrote": {
+            "description": "The code comment that mentions this concept, copied word for word; null only when no comment in the code mentions it.",
+            "nullable": true,
+            "type": "STRING"
+          }
+        },
+        "propertyOrdering": [
+          "concept",
+          "said",
+          "wrote",
+          "verdict"
+        ],
+        "required": [
+          "concept",
+          "said",
+          "wrote",
+          "verdict"
+        ],
+        "type": "OBJECT"
+      },
+      "type": "ARRAY"
+    },
     "decision": {
       "enum": [
         "HIRE",
@@ -257,6 +297,7 @@
     }
   },
   "propertyOrdering": [
+    "conceptChecks",
     "codingScore",
     "communicationScore",
     "decision",
@@ -268,6 +309,7 @@
     "followUps"
   ],
   "required": [
+    "conceptChecks",
     "codingScore",
     "communicationScore",
     "decision",
