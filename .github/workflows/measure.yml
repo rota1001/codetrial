@@ -1,0 +1,24 @@
+name: ready-label page size
+on:
+  push:
+    branches: [ready-label-page-size-measurement]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: sysprog21/codetrial
+          ref: d55829fe1acb6d87d6c85324bd9d190333949b2f
+          path: upstream
+          persist-credentials: false
+      - name: Read every open pull request at both page sizes
+        run: python3 bench.py
